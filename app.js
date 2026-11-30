@@ -14,7 +14,6 @@
   const openOldBtn = document.getElementById("open-old-letter");
   const oldSheet = document.getElementById("old-letter-sheet");
   const ambient = document.getElementById("ambient");
-  const video = document.getElementById("song-video");
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -23,10 +22,6 @@
   let volumeRaf = 0;
   let loopFadingOut = false;
   let ambientWanted = false;
-
-  if (video) {
-    video.volume = SOFT_VOLUME;
-  }
 
   function cancelVolumeAnim() {
     if (volumeRaf) {
@@ -68,17 +63,6 @@
     } catch {
       // Browser may block until another gesture.
     }
-  }
-
-  function pauseAmbient() {
-    ambientWanted = false;
-    cancelVolumeAnim();
-    if (ambient) ambient.pause();
-  }
-
-  function resumeAmbient() {
-    if (video && !video.paused) return;
-    startAmbient();
   }
 
   if (ambient) {
@@ -158,13 +142,4 @@
 
   openEnvelopeBtn.addEventListener("click", openEnvelope);
   openOldBtn.addEventListener("click", openOldLetter);
-
-  if (video) {
-    video.addEventListener("play", () => {
-      video.volume = SOFT_VOLUME;
-      pauseAmbient();
-    });
-    video.addEventListener("pause", resumeAmbient);
-    video.addEventListener("ended", resumeAmbient);
-  }
 })();

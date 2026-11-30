@@ -573,18 +573,41 @@ main {
   margin-bottom: 0;
 }
 
-.song__video-wrap {
+.song__cover-link {
+  display: block;
   margin: 0;
-  background: #1a1216;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid rgba(138, 77, 94, 0.12);
   overflow: hidden;
+  transition: opacity 0.25s var(--ease-out);
 }
 
-.song__video {
+.song__cover-link:hover,
+.song__cover-link:focus-visible {
+  opacity: 0.92;
+}
+
+.song__cover {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 55vh;
-  background: #1a1216;
+  aspect-ratio: 1;
+  object-fit: cover;
+  vertical-align: middle;
+}
+
+.song__spotify {
+  display: block;
+  padding: 0.7rem 0.9rem 0.8rem;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  background: rgba(255, 255, 255, 0.55);
+  border-top: 1px solid rgba(138, 77, 94, 0.1);
 }
 
 @media (min-width: 640px) {
