@@ -2,8 +2,6 @@
   const SOFT_VOLUME = 0.018;
   const FADE_IN_MS = 6500;
   const LOOP_FADE_MS = 3200;
-  const OPEN_MS = 2500;
-  const OLD_OPEN_MS = 2100;
 
   const stage = document.getElementById("stage");
   const envelope = document.getElementById("envelope");
@@ -12,7 +10,6 @@
   const oldSection = document.getElementById("carta-antiga");
   const oldEnvelope = document.getElementById("old-envelope");
   const openOldBtn = document.getElementById("open-old-letter");
-  const oldSheet = document.getElementById("old-letter-sheet");
   const ambient = document.getElementById("ambient");
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -22,6 +19,8 @@
   let volumeRaf = 0;
   let loopFadingOut = false;
   let ambientWanted = false;
+
+  if (letter) letter.setAttribute("aria-hidden", "true");
 
   function cancelVolumeAnim() {
     if (volumeRaf) {
@@ -85,61 +84,73 @@
     });
   }
 
-  function runEnvelopeOpen(envEl, { onDone, duration }) {
-    if (reduceMotion) {
-      onDone();
-      return;
-    }
-
-    envEl.classList.add("is-opening");
-    window.setTimeout(() => envEl.classList.add("is-flap-open"), 260);
-    window.setTimeout(() => envEl.classList.add("is-letter-rising"), 700);
-    window.setTimeout(() => envEl.classList.add("is-letter-unfold"), 1350);
-    window.setTimeout(onDone, duration);
+  function wait(ms) {
+    return new Promise((resolve) => window.setTimeout(resolve, ms));
   }
 
-  function finishMainOpen() {
-    stage.classList.add("is-gone");
-    letter.hidden = false;
-    letter.classList.add("is-revealed");
-    document.body.classList.add("is-letter-open");
-  }
-
-  function openEnvelope() {
+  async function openMainEnvelope() {
     if (opening) return;
     opening = true;
     openEnvelopeBtn.setAttribute("aria-expanded", "true");
     openEnvelopeBtn.disabled = true;
     startAmbient();
-    stage.classList.add("is-opening");
 
-    runEnvelopeOpen(envelope, {
-      duration: OPEN_MS,
-      onDone: () => {
-        stage.classList.add("is-handoff");
-        window.setTimeout(finishMainOpen, reduceMotion ? 0 : 420);
-      },
-    });
+    if (reduceMotion) {
+      envelope.classList.add("is-opening", "is-flap-open", "is-letter-rising");
+      document.body.classList.add("is-letter-open");
+      stage.setAttribute("aria-label", "Carta");
+      letter.setAttribute("aria-hidden", "false");
+      letter.focus?.();
+      return;
+    }
+
+    // Seal releases
+    envelope.classList.add("is-opening");
+    await wait(280);
+
+    // Flap lifts on the 3D hinge
+    envelope.classList.add("is-flap-open");
+    await wait(720);
+
+    // Same paper rises from the pocket
+    envelope.classList.add("is-letter-rising");
+    await wait(1100);
+
+    // Continuous expand: chrome recedes, same paper unfurls into the full letter
+    envelope.classList.add("is-expanded");
+    window.scrollTo(0, 0);
+    document.body.classList.add("is-letter-open");
+    stage.setAttribute("aria-label", "Carta");
+    letter.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => window.scrollTo(0, 0));
   }
 
-  function openOldLetter() {
-    if (openingOld || oldSection.classList.contains("is-open")) return;
+  async function openOldLetter() {
+    if (openingOld || oldEnvelope.classList.contains("is-expanded")) return;
     openingOld = true;
     openOldBtn.setAttribute("aria-expanded", "true");
     openOldBtn.disabled = true;
 
-    runEnvelopeOpen(oldEnvelope, {
-      duration: OLD_OPEN_MS,
-      onDone: () => {
-        oldSection.classList.add("is-open");
-        oldSheet.hidden = false;
-        window.setTimeout(() => {
-          oldEnvelope.style.display = "none";
-        }, reduceMotion ? 0 : 380);
-      },
-    });
+    if (reduceMotion) {
+      oldEnvelope.classList.add("is-opening", "is-flap-open", "is-letter-rising", "is-expanded");
+      oldSection.classList.add("is-open");
+      return;
+    }
+
+    oldEnvelope.classList.add("is-opening");
+    await wait(240);
+    oldEnvelope.classList.add("is-flap-open");
+    await wait(650);
+    oldEnvelope.classList.add("is-letter-rising");
+    await wait(900);
+    oldEnvelope.classList.add("is-expanded");
+    oldSection.classList.add("is-open");
   }
 
-  openEnvelopeBtn.addEventListener("click", openEnvelope);
-  openOldBtn.addEventListener("click", openOldLetter);
+  openEnvelopeBtn.addEventListener("click", () => {
+    openMainEnvelope();
+  });
+  openOldBtn.addEventListener("click", () => {
+    openOldLetter();
+  });
 })();
