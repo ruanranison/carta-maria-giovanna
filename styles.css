@@ -178,36 +178,51 @@ body.is-letter-open .env__glow {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(160deg, #ffffff 0%, var(--env) 48%, #f7d4e0 100%);
-  border: 2.5px solid var(--env-edge);
+  overflow: hidden;
+  background: #ffffff;
+  border: 1.5px solid #e9a8bd;
   border-radius: 0.14rem;
-  box-shadow: 0 14px 32px rgba(214, 97, 138, 0.16);
+  box-shadow: 0 14px 32px rgba(214, 97, 138, 0.14);
   pointer-events: none;
   transition: opacity 0.55s var(--ease-out);
 }
 
-/* Thicker fold lines on the sealed face */
+/* Thin pink fold lines converging to the seal — clipped inside the face */
 .env__face::before,
 .env__face::after {
   content: "";
   position: absolute;
   top: 0;
-  width: 2.5px;
-  height: 58%;
-  background: linear-gradient(180deg, transparent, rgba(214, 97, 138, 0.35) 18%, rgba(214, 97, 138, 0.28));
+  width: 1.35px;
+  height: calc(var(--flap-h) * 1.18);
+  background: linear-gradient(
+    180deg,
+    rgba(214, 97, 138, 0.5),
+    rgba(181, 69, 111, 0.82) 55%,
+    rgba(143, 47, 82, 0.9)
+  );
   pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.35s var(--ease-out);
 }
 
 .env__face::before {
   left: 0;
-  transform: rotate(28deg);
+  transform: rotate(34deg);
   transform-origin: top left;
 }
 
 .env__face::after {
   right: 0;
-  transform: rotate(-28deg);
+  transform: rotate(-34deg);
   transform-origin: top right;
+}
+
+.env.is-flap-open .env__face::before,
+.env.is-flap-open .env__face::after,
+.env.is-expanded .env__face::before,
+.env.is-expanded .env__face::after {
+  opacity: 0;
 }
 
 /* Pocket in front of the letter — paper only shows through the V */
@@ -221,13 +236,13 @@ body.is-letter-open .env__glow {
   opacity: 0;
   visibility: hidden;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent 28%),
-    linear-gradient(180deg, #fde8ef, var(--env-deep));
-  border: 2.5px solid var(--env-edge);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 28%),
+    linear-gradient(180deg, #ffffff, #fff5f8);
+  border: 1.5px solid #e9a8bd;
   border-top: 0;
   border-radius: 0 0 0.14rem 0.14rem;
   clip-path: polygon(0 22%, 50% 0, 100% 22%, 100% 100%, 0 100%);
-  box-shadow: inset 0 8px 16px rgba(214, 97, 138, 0.06);
+  box-shadow: inset 0 8px 16px rgba(214, 97, 138, 0.05);
   pointer-events: none;
 }
 
@@ -309,26 +324,27 @@ body.is-letter-open .env__glow {
 }
 
 .env__flap--out {
-  background: linear-gradient(195deg, #ffffff 0%, #fdeef3 55%, #f3b6c8 100%);
-  border: 2.5px solid var(--env-edge);
-  border-bottom: 0;
-  box-shadow: 0 12px 24px rgba(214, 97, 138, 0.12);
+  background: #ffffff;
+  box-shadow: 0 10px 22px rgba(214, 97, 138, 0.1);
   transform: translateZ(2px);
 }
 
-.env__flap--out::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), transparent 52%);
-  clip-path: inherit;
-}
-
 .env__flap--in {
-  background: linear-gradient(180deg, #e9a8bd, #f5d0dc);
-  border: 2.5px solid var(--env-edge);
+  background: linear-gradient(180deg, #fce4ec, #ffffff);
   transform: translateZ(2px) rotateX(180deg);
   clip-path: polygon(0 100%, 100% 100%, 50% 0);
+}
+
+/* V fold stroke on the flap — meets the seal tip, rotates with the hinge */
+.env__v-stroke {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+  overflow: visible;
+  transform: translateZ(4px);
 }
 
 .seal {
@@ -351,15 +367,11 @@ body.is-letter-open .env__glow {
 .seal__wax {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
   display: grid;
   place-items: center;
-  color: rgba(255, 244, 248, 0.95);
-  background:
-    radial-gradient(circle at 32% 28%, var(--seal-shine), var(--seal) 56%, #8f2f52 100%);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.28) inset,
-    0 8px 18px rgba(214, 97, 138, 0.32);
+  color: var(--seal);
+  background: transparent;
+  filter: drop-shadow(0 6px 12px rgba(181, 69, 111, 0.38));
   transition: transform 0.25s var(--ease-out);
   animation: seal-breathe 3.6s ease-in-out infinite;
 }
@@ -385,27 +397,33 @@ body.is-letter-open .env__glow {
   transform: scale(0.96);
 }
 
-.env.is-opening .seal {
+/* Only this envelope's own seal — never hide the nested old-letter seal */
+.env.is-opening > .env__rig > .seal {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.7);
   pointer-events: none;
 }
 
-.env.is-opening .seal__wax {
+.env.is-opening > .env__rig > .seal .seal__wax {
   animation: none;
 }
 
 .seal__glyph {
   display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.seal__glyph path {
+  stroke: rgba(255, 245, 248, 0.9);
+  stroke-width: 1.15;
+  paint-order: stroke fill;
 }
 
 .seal--aged .seal__wax {
-  color: rgba(255, 248, 235, 0.92);
-  background:
-    radial-gradient(circle at 32% 28%, #c4a078, #8f6d48 55%, #5e462c 100%);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.18) inset,
-    0 8px 18px rgba(61, 52, 40, 0.24);
+  color: var(--seal);
+  filter: drop-shadow(0 6px 12px rgba(181, 69, 111, 0.34));
 }
 
 /* Mini / aged nested envelope — clear sealed mail for the first letter */
@@ -413,9 +431,11 @@ body.is-letter-open .env__glow {
   --env-w: min(92%, 18.5rem);
   --env-h: 11.25rem;
   --flap-h: 5.35rem;
-  --seal-size: 2.85rem;
+  --seal-size: 3rem;
   margin: 0.85rem auto 0.5rem;
   display: block;
+  position: relative;
+  z-index: 2;
 }
 
 .env--mini .env__face {
@@ -423,13 +443,18 @@ body.is-letter-open .env__glow {
 }
 
 .env--aged .env__face {
-  background: linear-gradient(165deg, #fbf3e2, var(--aged-env));
+  background: #fbf3e2;
   border-color: rgba(90, 60, 30, 0.28);
 }
 
 .env--aged .env__face::before,
 .env--aged .env__face::after {
-  background: linear-gradient(180deg, transparent, rgba(90, 60, 30, 0.32) 18%, rgba(90, 60, 30, 0.22));
+  background: linear-gradient(
+    180deg,
+    rgba(90, 60, 30, 0.45),
+    rgba(90, 60, 30, 0.65) 70%,
+    rgba(90, 60, 30, 0.75)
+  );
 }
 
 .env--aged .env__pocket {
@@ -440,13 +465,12 @@ body.is-letter-open .env__glow {
 }
 
 .env--aged .env__flap--out {
-  background: linear-gradient(195deg, #fbf3e2, #e2d2b4);
-  border-color: rgba(90, 60, 30, 0.28);
+  background: #fbf3e2;
+  box-shadow: 0 10px 22px rgba(61, 42, 24, 0.12);
 }
 
 .env--aged .env__flap--in {
-  background: linear-gradient(180deg, #cfc0a2, #ddd0b4);
-  border-color: rgba(90, 60, 30, 0.28);
+  background: linear-gradient(180deg, #e2d2b4, #fbf3e2);
 }
 
 .old-letter {

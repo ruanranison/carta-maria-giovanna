@@ -7,6 +7,9 @@
     <meta name="theme-color" content="#fbeef2" />
     <meta name="description" content="Uma carta de Ruan para Maria Giovanna." />
     <title>Carta de Ruan</title>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/img/favicon.svg" />
+    <meta property="og:image" content="assets/img/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -286,6 +289,15 @@
               <div class="env__hinge" id="old-flap" aria-hidden="true">
                 <div class="env__flap env__flap--out"></div>
                 <div class="env__flap env__flap--in"></div>
+                <svg class="env__v-stroke" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <polyline
+                    points="0,0 50,100 100,0"
+                    fill="none"
+                    stroke="rgba(90, 60, 30, 0.72)"
+                    stroke-width="1.75"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
               </div>
               <button
                 type="button"
@@ -295,12 +307,18 @@
                 aria-expanded="false"
               >
                 <span class="seal__wax" aria-hidden="true">
-                  <svg class="seal__glyph" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
-                    <circle cx="24" cy="24" r="14.5" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.4"/>
-                    <path d="M24 30.5V19" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-                    <path d="M24 24c-2.2-1.1-3.9-.9-4.8.25" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.9"/>
-                    <path d="M24 22.2c2.2-1.1 3.9-.9 4.8.25" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.9"/>
-                    <circle cx="24" cy="17.2" r="1.85" fill="none" stroke="currentColor" stroke-width="1"/>
+                  <svg class="seal__glyph" viewBox="0 0 48 48" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="seal-aged-fill" x1="30%" y1="20%" x2="70%" y2="90%">
+                        <stop offset="0%" stop-color="#d67a9a" />
+                        <stop offset="55%" stop-color="#b5456f" />
+                        <stop offset="100%" stop-color="#8f2f52" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      fill="url(#seal-aged-fill)"
+                      d="M24 38.2C22.2 36.7 8 25.8 8 16.8 8 11.6 11.9 8 16.8 8c2.9 0 5.5 1.4 7.2 3.6C25.7 9.4 28.3 8 31.2 8 36.1 8 40 11.6 40 16.8c0 9-14.2 19.9-16 21.4z"
+                    />
                   </svg>
                 </span>
               </button>
@@ -376,6 +394,15 @@
             <div class="env__hinge" id="envelope-flap" aria-hidden="true">
               <div class="env__flap env__flap--out"></div>
               <div class="env__flap env__flap--in"></div>
+              <svg class="env__v-stroke" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <polyline
+                  points="0,0 50,100 100,0"
+                  fill="none"
+                  stroke="rgba(181, 69, 111, 0.9)"
+                  stroke-width="1.75"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
             </div>
             <button
               type="button"
@@ -385,12 +412,18 @@
               aria-expanded="false"
             >
               <span class="seal__wax" aria-hidden="true">
-                <svg class="seal__glyph" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
-                  <circle cx="24" cy="24" r="14.5" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.4"/>
-                  <path d="M24 30.5V19" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-                  <path d="M24 24c-2.2-1.1-3.9-.9-4.8.25" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.9"/>
-                  <path d="M24 22.2c2.2-1.1 3.9-.9 4.8.25" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.9"/>
-                  <circle cx="24" cy="17.2" r="1.85" fill="none" stroke="currentColor" stroke-width="1"/>
+                <svg class="seal__glyph" viewBox="0 0 48 48" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="seal-heart-fill" x1="30%" y1="20%" x2="70%" y2="90%">
+                      <stop offset="0%" stop-color="#d67a9a" />
+                      <stop offset="55%" stop-color="#b5456f" />
+                      <stop offset="100%" stop-color="#8f2f52" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    fill="url(#seal-heart-fill)"
+                    d="M24 38.2C22.2 36.7 8 25.8 8 16.8 8 11.6 11.9 8 16.8 8c2.9 0 5.5 1.4 7.2 3.6C25.7 9.4 28.3 8 31.2 8 36.1 8 40 11.6 40 16.8c0 9-14.2 19.9-16 21.4z"
+                  />
                 </svg>
               </span>
             </button>
