@@ -91,7 +91,7 @@ main {
   min-height: 100dvh;
 }
 
-/* —— Stage + envelope —— */
+/* —— Stage + envelope (cartoon rectangular mail) —— */
 .stage {
   min-height: 100vh;
   min-height: 100dvh;
@@ -112,163 +112,160 @@ main {
 }
 
 .env {
+  --env-w: min(100%, 21rem);
+  --env-h: 13.25rem;
+  --flap-h: 48%;
   position: relative;
-  width: min(100%, 20.5rem);
-  filter: drop-shadow(0 18px 36px rgba(42, 31, 40, 0.16));
+  width: var(--env-w);
+  filter: drop-shadow(0 16px 32px rgba(42, 31, 40, 0.15));
 }
 
 .env__shadow {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: -0.85rem;
-  height: 1.4rem;
-  background: radial-gradient(ellipse, rgba(42, 31, 40, 0.2), transparent 70%);
+  left: 10%;
+  right: 10%;
+  bottom: -0.9rem;
+  height: 1.35rem;
+  background: radial-gradient(ellipse, rgba(42, 31, 40, 0.22), transparent 72%);
   z-index: 0;
   transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
 }
 
 .env__body {
   position: relative;
-  height: 13.5rem;
+  height: var(--env-h);
+  border-radius: 0.2rem;
   transform-style: preserve-3d;
-  perspective: 900px;
+  perspective: 1000px;
   z-index: 1;
 }
 
+/* Rectangle back panel */
 .env__back {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #efe0da, var(--env));
-  border: 1px solid var(--paper-edge);
-  border-radius: 0.15rem;
   z-index: 1;
+  background:
+    linear-gradient(145deg, #faf0eb 0%, var(--env) 48%, var(--env-deep) 100%);
+  border: 1.5px solid rgba(107, 58, 72, 0.18);
+  border-radius: 0.2rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
+/* Side fold lines (cartoon envelope look) */
+.env__back::before,
+.env__back::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 42%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--env-line) 20%, var(--env-line));
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.env__back::before {
+  left: 0;
+  transform: rotate(28deg);
+  transform-origin: top left;
+}
+
+.env__back::after {
+  right: 0;
+  transform: rotate(-28deg);
+  transform-origin: top right;
+}
+
+/* Paper peeking / rising out */
 .env__letter {
   position: absolute;
-  left: 7%;
-  right: 7%;
-  top: 18%;
-  height: 78%;
+  left: 8%;
+  right: 8%;
+  top: 10%;
+  height: 88%;
   z-index: 2;
-  transform: translateY(42%);
+  transform: translateY(48%);
   transition: transform 1.05s var(--ease-out);
   pointer-events: none;
 }
 
 .env__letter-paper {
   height: 100%;
-  padding: 1.1rem 1rem 1rem;
-  background:
-    linear-gradient(180deg, #fffefb, var(--paper));
-  border: 1px solid rgba(42, 31, 40, 0.08);
-  box-shadow: 0 4px 16px rgba(42, 31, 40, 0.08);
+  padding: 1.15rem 1.05rem;
+  background: linear-gradient(180deg, #fffefc, var(--paper));
+  border: 1px solid rgba(42, 31, 40, 0.1);
+  border-radius: 0.08rem;
+  box-shadow: 0 4px 14px rgba(42, 31, 40, 0.08);
 }
 
-.env__letter-title {
-  margin: 0 0 0.55rem;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  color: var(--ink);
+.env__rules {
+  display: block;
+  height: 100%;
+  background-image: repeating-linear-gradient(
+    transparent 0,
+    transparent 1.35rem,
+    rgba(138, 77, 94, 0.1) 1.35rem,
+    rgba(138, 77, 94, 0.1) calc(1.35rem + 1px)
+  );
+  opacity: 0.7;
 }
 
-.env__letter-preview {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
+.env__rules--aged {
+  background-image: repeating-linear-gradient(
+    transparent 0,
+    transparent 1.35rem,
+    rgba(94, 70, 44, 0.14) 1.35rem,
+    rgba(94, 70, 44, 0.14) calc(1.35rem + 1px)
+  );
 }
 
+/* Bottom pocket — clear V opening */
 .env__pocket {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 58%;
+  height: 62%;
   z-index: 3;
   background:
-    linear-gradient(180deg, transparent 0%, rgba(107, 58, 72, 0.04) 8%, transparent 18%),
-    linear-gradient(165deg, #f7ebe6, var(--env-deep));
-  border: 1px solid var(--paper-edge);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 30%),
+    linear-gradient(165deg, #f8ece7, var(--env-deep));
+  border: 1.5px solid rgba(107, 58, 72, 0.18);
   border-top: 0;
-  clip-path: polygon(0 0, 50% 22%, 100% 0, 100% 100%, 0 100%);
-  box-shadow: 0 -6px 16px rgba(42, 31, 40, 0.04) inset;
+  border-radius: 0 0 0.2rem 0.2rem;
+  clip-path: polygon(0 18%, 50% 0, 100% 18%, 100% 100%, 0 100%);
+  box-shadow: inset 0 10px 18px rgba(42, 31, 40, 0.04);
 }
 
-.env__front {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 58%;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 1.6rem 1rem 0.85rem;
-  pointer-events: none;
-}
-
-.env__to {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: lowercase;
-  color: var(--rose);
-}
-
-.env__name {
-  margin: 0.25rem 0 0.2rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.55rem, 6.5vw, 1.95rem);
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--ink);
-}
-
-.env__from {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  color: var(--ink-soft);
-}
-
+/* Triangular flap — closed over the pocket tip */
 .env__flap {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  height: 52%;
+  height: var(--flap-h);
   z-index: 6;
   transform-origin: top center;
   transform-style: preserve-3d;
   transition: transform 0.95s var(--ease-out);
-  background: linear-gradient(180deg, #f8eee9 0%, #eddcd5 100%);
-  border: 1px solid var(--paper-edge);
+  background: linear-gradient(180deg, #fff6f2 0%, #f0ddd6 100%);
+  border: 1.5px solid rgba(107, 58, 72, 0.18);
   border-bottom: 0;
-  clip-path: polygon(0 100%, 50% 0, 100% 100%);
-  box-shadow: 0 8px 18px rgba(42, 31, 40, 0.06);
-}
-
-.env__flap-inner {
-  display: none;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  box-shadow: 0 10px 20px rgba(42, 31, 40, 0.07);
 }
 
 .env__flap::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 55%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 60%);
   clip-path: inherit;
   pointer-events: none;
 }
 
-/* Seal — delicate botanical (not heart) */
+/* Seal sits on the flap tip — no text underneath */
 .seal {
   appearance: none;
   border: 0;
@@ -277,16 +274,16 @@ main {
   cursor: pointer;
   position: absolute;
   left: 50%;
-  top: 46%;
-  transform: translate(-50%, -50%);
+  top: var(--flap-h);
+  transform: translate(-50%, -42%);
   z-index: 8;
   -webkit-tap-highlight-color: transparent;
   transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out);
 }
 
 .seal__wax {
-  width: 3.65rem;
-  height: 3.65rem;
+  width: 3.4rem;
+  height: 3.4rem;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -302,7 +299,7 @@ main {
 
 .seal:hover .seal__wax,
 .seal:focus-visible .seal__wax {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .seal:active .seal__wax {
@@ -326,7 +323,7 @@ main {
 /* Opening sequence */
 .env.is-opening .seal {
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.7);
+  transform: translate(-50%, -42%) scale(0.72);
   pointer-events: none;
 }
 
@@ -336,16 +333,15 @@ main {
 }
 
 .env.is-letter-rising .env__letter {
-  transform: translateY(-58%);
+  transform: translateY(-62%);
 }
 
 .env.is-letter-unfold .env__letter-paper {
   box-shadow: 0 12px 28px rgba(42, 31, 40, 0.12);
 }
 
-.env.is-letter-unfold .env__front,
 .env.is-letter-unfold .env__pocket {
-  opacity: 0.55;
+  opacity: 0.72;
 }
 
 .env.is-letter-unfold .env__shadow {
@@ -353,65 +349,38 @@ main {
   transform: scaleX(0.85);
 }
 
-/* Mini envelope (carta antiga) */
+/* Mini + aged variants */
 .env--mini {
-  width: min(100%, 16.5rem);
+  --env-w: min(100%, 16.75rem);
+  --env-h: 10.5rem;
+  --flap-h: 48%;
   margin: 0.5rem auto 0.25rem;
   filter: drop-shadow(0 12px 24px rgba(42, 31, 40, 0.12));
 }
 
-.env--mini .env__body {
-  height: 11rem;
-}
-
-.env--mini .env__name {
-  font-size: 1.15rem;
-}
-
-.env--mini .env__front {
-  padding-top: 1.35rem;
-}
-
 .env--mini .seal__wax {
-  width: 3.15rem;
-  height: 3.15rem;
+  width: 2.95rem;
+  height: 2.95rem;
 }
 
-.env__front--aged .env__to,
-.env__front--aged .env__from {
-  color: var(--aged-ink);
+.env--aged .env__back,
+.env--aged .env__pocket {
+  background: linear-gradient(165deg, #f3e8d4, var(--aged-env));
+  border-color: rgba(94, 70, 44, 0.22);
 }
 
-.env__front--aged .env__to {
-  opacity: 0.75;
-  letter-spacing: 0.1em;
-  text-transform: none;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
+.env--aged .env__flap {
+  background: linear-gradient(180deg, #f7efdc, #e2d2b4);
+  border-color: rgba(94, 70, 44, 0.22);
 }
 
-.env__pocket--aged,
-.env__flap--aged {
-  background: linear-gradient(165deg, #f0e4cc, var(--aged-env));
-  border-color: var(--aged-edge);
-}
-
-.env__flap--aged {
-  background: linear-gradient(180deg, #f4ead5, #e2d2b4);
-}
-
-.env__back {
-  /* shared */
-}
-
-.env--mini .env__back {
-  background: linear-gradient(180deg, #efe4cf, var(--aged-env));
-  border-color: var(--aged-edge);
+.env--aged .env__back::before,
+.env--aged .env__back::after {
+  background: linear-gradient(180deg, transparent, rgba(94, 70, 44, 0.2) 20%, rgba(94, 70, 44, 0.2));
 }
 
 .env__letter-paper--aged {
   background: linear-gradient(180deg, #f7f0e0, var(--aged));
-  color: var(--aged-ink);
 }
 
 .old-letter {
@@ -420,7 +389,7 @@ main {
 }
 
 .old-letter .env.is-letter-rising .env__letter {
-  transform: translateY(-52%);
+  transform: translateY(-55%);
 }
 
 .old-letter__sheet {
@@ -624,11 +593,8 @@ main {
   }
 
   .env {
-    width: min(100%, 22.5rem);
-  }
-
-  .env__body {
-    height: 14.75rem;
+    --env-w: min(100%, 23rem);
+    --env-h: 14.5rem;
   }
 
   .letter {
