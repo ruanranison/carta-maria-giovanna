@@ -1,5 +1,5 @@
 (() => {
-  const SOFT_VOLUME = 0.018;
+  const SOFT_VOLUME = 0.008;
   const FADE_IN_MS = 6500;
   const LOOP_FADE_MS = 3200;
 
@@ -96,7 +96,7 @@
     startAmbient();
 
     if (reduceMotion) {
-      envelope.classList.add("is-opening", "is-flap-open", "is-letter-rising");
+      envelope.classList.add("is-opening", "is-flap-open", "is-letter-rising", "is-expanded");
       document.body.classList.add("is-letter-open");
       stage.setAttribute("aria-label", "Carta");
       letter.setAttribute("aria-hidden", "false");
@@ -108,15 +108,15 @@
     envelope.classList.add("is-opening");
     await wait(280);
 
-    // Flap lifts on the 3D hinge
+    // Flap lifts; pocket is already in front so the paper can leave through the V
     envelope.classList.add("is-flap-open");
-    await wait(720);
+    await wait(780);
 
-    // Same paper rises from the pocket
+    // Paper rises from behind the pocket
     envelope.classList.add("is-letter-rising");
-    await wait(1100);
+    await wait(1250);
 
-    // Continuous expand: chrome recedes, same paper unfurls into the full letter
+    // Chrome fully leaves; same paper becomes the reading sheet
     envelope.classList.add("is-expanded");
     window.scrollTo(0, 0);
     document.body.classList.add("is-letter-open");
@@ -140,9 +140,9 @@
     oldEnvelope.classList.add("is-opening");
     await wait(240);
     oldEnvelope.classList.add("is-flap-open");
-    await wait(650);
+    await wait(700);
     oldEnvelope.classList.add("is-letter-rising");
-    await wait(900);
+    await wait(1100);
     oldEnvelope.classList.add("is-expanded");
     oldSection.classList.add("is-open");
   }

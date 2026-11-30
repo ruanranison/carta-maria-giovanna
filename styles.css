@@ -159,19 +159,22 @@ body.is-letter-open .env__glow {
   border-radius: 0.14rem;
 }
 
-.env.is-flap-open .env__rig,
-.env.is-letter-rising .env__rig {
+/* Rise may leave through the top / V only — never spill under the envelope */
+.env.is-letter-rising:not(.is-expanded) .env__rig {
   overflow: visible;
+  clip-path: inset(-140% -8% 0 -8%);
 }
 
 body.is-letter-open .env__rig,
 .env.is-expanded .env__rig {
   height: auto;
   overflow: visible;
+  clip-path: none;
   perspective: none;
   border-radius: 0;
 }
 
+/* Stack while opening: face → letter → pocket → hinge/flap → seal */
 .env__face {
   position: absolute;
   inset: 0;
@@ -181,59 +184,51 @@ body.is-letter-open .env__rig,
   border-radius: 0.14rem;
   box-shadow: 0 18px 40px rgba(42, 31, 40, 0.14);
   pointer-events: none;
-  transition: opacity 0.75s var(--ease-out), transform 0.9s var(--ease-out);
+  transition: opacity 0.55s var(--ease-out);
 }
 
-body.is-letter-open .env__face {
-  opacity: 0;
-  transform: translateY(12px) scale(0.98);
-  pointer-events: none;
-}
-
+/* Pocket in front of the letter — paper only shows through the V */
 .env__pocket {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 58%;
+  height: 62%;
   z-index: 3;
   opacity: 0;
+  visibility: hidden;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 28%),
     linear-gradient(180deg, #efe0da, var(--env-deep));
   border: 1px solid var(--env-edge);
   border-top: 0;
   border-radius: 0 0 0.14rem 0.14rem;
-  clip-path: polygon(0 20%, 50% 0, 100% 20%, 100% 100%, 0 100%);
+  clip-path: polygon(0 22%, 50% 0, 100% 22%, 100% 100%, 0 100%);
   box-shadow: inset 0 8px 16px rgba(42, 31, 40, 0.04);
-  transition: opacity 0.4s var(--ease-out);
   pointer-events: none;
 }
 
-.env.is-flap-open .env__pocket {
+.env.is-flap-open:not(.is-expanded) .env__pocket {
   opacity: 1;
+  visibility: visible;
 }
 
-body.is-letter-open .env__pocket {
-  opacity: 0;
-}
-
-/* The letter paper — same element that becomes the full reading sheet */
+/* Letter between face and pocket — exits through the V */
 .env__letter {
   position: absolute;
-  left: 7%;
-  right: 7%;
-  top: 8%;
-  height: 90%;
+  left: 8%;
+  right: 8%;
+  top: 10%;
+  height: 86%;
   z-index: 2;
-  transform: translate3d(0, 112%, 0);
+  transform: translate3d(0, 118%, 0);
   transform-origin: top center;
-  transition: transform 1.15s var(--ease-out);
+  transition: transform 1.2s var(--ease-out);
   pointer-events: none;
 }
 
 .env.is-letter-rising:not(.is-expanded) .env__letter {
-  transform: translate3d(0, -38%, 0);
+  transform: translate3d(0, -48%, 0);
 }
 
 /* Reading mode: snap — never interpolate % translate against full letter height */
@@ -249,6 +244,7 @@ body.is-letter-open .env.is-letter-rising .env__letter,
   transform: none !important;
   transition: none;
   pointer-events: auto;
+  z-index: 2;
 }
 
 /* 3D hinge + two-faced flap (CSS3D Lab pattern) */
@@ -262,19 +258,30 @@ body.is-letter-open .env.is-letter-rising .env__letter,
   transform-origin: top center;
   transform-style: preserve-3d;
   transform: translateZ(1px) rotateX(0deg);
-  transition: transform 0.85s var(--ease-flap);
+  transition: transform 0.85s var(--ease-flap), opacity 0.45s var(--ease-out);
   pointer-events: none;
 }
 
-.env.is-flap-open .env__hinge {
+.env.is-flap-open:not(.is-expanded) .env__hinge {
   transform: translateZ(1px) rotateX(178deg);
   z-index: 1;
 }
 
-body.is-letter-open .env__hinge {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.55s var(--ease-out);
+/* Chrome must leave compositing entirely — opacity alone left a triangular ghost */
+body.is-letter-open .env__face,
+body.is-letter-open .env__pocket,
+body.is-letter-open .env__hinge,
+body.is-letter-open .env__glow,
+body.is-letter-open .seal,
+.env.is-expanded .env__face,
+.env.is-expanded .env__pocket,
+.env.is-expanded .env__hinge,
+.env.is-expanded .env__glow,
+.env.is-expanded .seal {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: none;
 }
 
 .env__flap {
@@ -426,7 +433,7 @@ body.is-letter-open .env__hinge {
 }
 
 .old-letter .env.is-letter-rising:not(.is-expanded) .env__letter {
-  transform: translate3d(0, -36%, 0);
+  transform: translate3d(0, -44%, 0);
 }
 
 .old-letter .env.is-expanded {
@@ -438,15 +445,6 @@ body.is-letter-open .env__hinge {
   overflow: visible;
   perspective: none;
   border-radius: 0;
-}
-
-.old-letter .env.is-expanded .env__face,
-.old-letter .env.is-expanded .env__pocket,
-.old-letter .env.is-expanded .env__hinge,
-.old-letter .env.is-expanded .env__glow,
-.old-letter .env.is-expanded .seal {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .old-letter__sheet {
@@ -509,16 +507,7 @@ body.is-letter-open .letter__sheet {
   max-height: none;
   overflow: visible;
   max-width: none;
-  animation: letterUnfurl 1.6s var(--ease-out) both;
-}
-
-@keyframes letterUnfurl {
-  from {
-    clip-path: inset(0 0 72% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+  clip-path: none;
 }
 
 .letter__sheet::before {
@@ -699,7 +688,4 @@ body:not(.is-letter-open) .letter__salute {
     animation: none !important;
   }
 
-  body.is-letter-open .letter__sheet {
-    clip-path: none;
-  }
 }
