@@ -599,7 +599,7 @@ body:not(.is-letter-open) .letter__salute {
   margin: 2rem 0;
   max-width: var(--measure);
   padding: 1.35rem 1.25rem 1.25rem;
-  background: #fdeef3;
+  background: #ffffff;
   border: 1px solid #e9b8cc;
   border-radius: 10px;
   box-shadow: none;
