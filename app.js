@@ -1,21 +1,23 @@
 (() => {
   const SOFT_VOLUME = 0.025;
-  const OPEN_MS = 2400;
+  const OPEN_MS = 2500;
+  const OLD_OPEN_MS = 2100;
 
   const stage = document.getElementById("stage");
   const envelope = document.getElementById("envelope");
   const openEnvelopeBtn = document.getElementById("open-envelope");
   const letter = document.getElementById("carta");
-  const oldSeal = document.getElementById("old-letter-seal");
+  const oldSection = document.getElementById("carta-antiga");
+  const oldEnvelope = document.getElementById("old-envelope");
   const openOldBtn = document.getElementById("open-old-letter");
   const oldSheet = document.getElementById("old-letter-sheet");
-  const oldSection = document.getElementById("carta-antiga");
   const ambient = document.getElementById("ambient");
   const video = document.getElementById("song-video");
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let opening = false;
+  let openingOld = false;
 
   if (video) {
     video.volume = SOFT_VOLUME;
@@ -39,14 +41,24 @@
     startAmbient();
   }
 
-  function finishOpen() {
+  function runEnvelopeOpen(envEl, { onDone, duration }) {
+    if (reduceMotion) {
+      onDone();
+      return;
+    }
+
+    envEl.classList.add("is-opening");
+    window.setTimeout(() => envEl.classList.add("is-flap-open"), 260);
+    window.setTimeout(() => envEl.classList.add("is-letter-rising"), 700);
+    window.setTimeout(() => envEl.classList.add("is-letter-unfold"), 1350);
+    window.setTimeout(onDone, duration);
+  }
+
+  function finishMainOpen() {
     stage.classList.add("is-gone");
     letter.hidden = false;
     letter.classList.add("is-revealed");
     document.body.classList.add("is-letter-open");
-    window.setTimeout(() => {
-      letter.classList.add("is-settled");
-    }, 50);
   }
 
   function openEnvelope() {
@@ -55,48 +67,34 @@
     openEnvelopeBtn.setAttribute("aria-expanded", "true");
     openEnvelopeBtn.disabled = true;
     startAmbient();
-
-    if (reduceMotion) {
-      finishOpen();
-      return;
-    }
-
-    envelope.classList.add("is-opening");
     stage.classList.add("is-opening");
 
-    // Seal breaks → flap → letter rises → settle into full letter
-    window.setTimeout(() => envelope.classList.add("is-flap-open"), 280);
-    window.setTimeout(() => envelope.classList.add("is-letter-rising"), 720);
-    window.setTimeout(() => {
-      envelope.classList.add("is-letter-unfold");
-      stage.classList.add("is-handoff");
-    }, 1400);
-    window.setTimeout(() => {
-      finishOpen();
-    }, OPEN_MS);
+    runEnvelopeOpen(envelope, {
+      duration: OPEN_MS,
+      onDone: () => {
+        stage.classList.add("is-handoff");
+        window.setTimeout(finishMainOpen, reduceMotion ? 0 : 420);
+      },
+    });
   }
 
   function openOldLetter() {
-    if (oldSection.classList.contains("is-opening") || oldSection.classList.contains("is-open")) {
-      return;
-    }
-    oldSection.classList.add("is-opening");
-    openOldBtn.disabled = true;
+    if (openingOld || oldSection.classList.contains("is-open")) return;
+    openingOld = true;
     openOldBtn.setAttribute("aria-expanded", "true");
+    openOldBtn.disabled = true;
 
-    if (reduceMotion) {
-      oldSection.classList.add("is-open");
-      oldSeal.hidden = true;
-      oldSheet.hidden = false;
-      return;
-    }
-
-    oldSeal.classList.add("is-breaking");
-    window.setTimeout(() => {
-      oldSeal.hidden = true;
-      oldSheet.hidden = false;
-      oldSection.classList.add("is-open");
-    }, 420);
+    runEnvelopeOpen(oldEnvelope, {
+      duration: OLD_OPEN_MS,
+      onDone: () => {
+        oldSection.classList.add("is-open");
+        oldSheet.hidden = false;
+        // Keep a beat so the open envelope is seen, then paper takes over
+        window.setTimeout(() => {
+          oldEnvelope.style.display = "none";
+        }, reduceMotion ? 0 : 380);
+      },
+    });
   }
 
   openEnvelopeBtn.addEventListener("click", openEnvelope);

@@ -21,22 +21,50 @@
     <div class="atmosphere" aria-hidden="true"></div>
 
     <main>
-      <section class="envelope" id="envelope" aria-label="Envelope lacrado">
-        <div class="envelope__face">
-          <p class="envelope__to">Para</p>
-          <h1 class="envelope__name">Maria Giovanna</h1>
-          <p class="envelope__from">de Ruan</p>
-          <button
-            type="button"
-            class="seal"
-            id="open-envelope"
-            aria-label="Abrir a carta"
-            aria-expanded="false"
-          >
-            <span class="seal__wax" aria-hidden="true">
-              <span class="seal__mark">♡</span>
-            </span>
-          </button>
+      <section class="stage" id="stage" aria-label="Envelope lacrado">
+        <div class="env" id="envelope">
+          <div class="env__shadow" aria-hidden="true"></div>
+
+          <div class="env__body">
+            <div class="env__back" aria-hidden="true"></div>
+
+            <div class="env__letter" id="rising-letter" aria-hidden="true">
+              <div class="env__letter-paper">
+                <p class="env__letter-title">Olá, Giovanna.</p>
+                <p class="env__letter-preview">Espero mesmo que você esteja bem…</p>
+              </div>
+            </div>
+
+            <div class="env__pocket" aria-hidden="true"></div>
+
+            <div class="env__front">
+              <p class="env__to">Para</p>
+              <h1 class="env__name">Maria Giovanna</h1>
+              <p class="env__from">de Ruan</p>
+            </div>
+
+            <div class="env__flap" id="envelope-flap">
+              <div class="env__flap-inner" aria-hidden="true"></div>
+            </div>
+
+            <button
+              type="button"
+              class="seal"
+              id="open-envelope"
+              aria-label="Abrir a carta"
+              aria-expanded="false"
+            >
+              <span class="seal__wax" aria-hidden="true">
+                <svg class="seal__glyph" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true">
+                  <circle cx="24" cy="24" r="15.2" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+                  <path d="M24 31.5V18.5" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity="0.9"/>
+                  <path d="M24 24.5c-2.4-1.2-4.2-1-5.2.2" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.85"/>
+                  <path d="M24 22.5c2.4-1.2 4.2-1 5.2.2" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.85"/>
+                  <circle cx="24" cy="16.8" r="2.1" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.9"/>
+                </svg>
+              </span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -260,19 +288,42 @@
         </div>
 
         <section class="old-letter" id="carta-antiga" aria-label="Carta antiga">
-          <div class="old-letter__closed" id="old-letter-seal">
-            <button
-              type="button"
-              class="seal seal--aged"
-              id="open-old-letter"
-              aria-label="Abrir a primeira carta"
-              aria-expanded="false"
-            >
-              <span class="seal__wax" aria-hidden="true">
-                <span class="seal__mark">♡</span>
-              </span>
-            </button>
+          <div class="env env--mini" id="old-envelope">
+            <div class="env__shadow" aria-hidden="true"></div>
+            <div class="env__body">
+              <div class="env__back" aria-hidden="true"></div>
+              <div class="env__letter env__letter--aged" id="old-rising" aria-hidden="true">
+                <div class="env__letter-paper env__letter-paper--aged">
+                  <p class="env__letter-title">Giovanna,</p>
+                  <p class="env__letter-preview">Ao vento daquela orla…</p>
+                </div>
+              </div>
+              <div class="env__pocket env__pocket--aged" aria-hidden="true"></div>
+              <div class="env__front env__front--aged">
+                <p class="env__to">A primeira carta</p>
+                <p class="env__from">Maceió</p>
+              </div>
+              <div class="env__flap env__flap--aged" id="old-flap"></div>
+              <button
+                type="button"
+                class="seal seal--aged"
+                id="open-old-letter"
+                aria-label="Abrir a primeira carta"
+                aria-expanded="false"
+              >
+                <span class="seal__wax" aria-hidden="true">
+                  <svg class="seal__glyph" viewBox="0 0 48 48" width="26" height="26" aria-hidden="true">
+                    <circle cx="24" cy="24" r="15.2" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+                    <path d="M24 31.5V18.5" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity="0.9"/>
+                    <path d="M24 24.5c-2.4-1.2-4.2-1-5.2.2" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.85"/>
+                    <path d="M24 22.5c2.4-1.2 4.2-1 5.2.2" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.85"/>
+                    <circle cx="24" cy="16.8" r="2.1" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.9"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
           </div>
+
           <div class="old-letter__sheet" id="old-letter-sheet" hidden>
             <blockquote class="old-letter__quote">
               <p>
