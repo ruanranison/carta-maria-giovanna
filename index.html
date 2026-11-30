@@ -26,14 +26,22 @@
           <p class="envelope__to">Para</p>
           <h1 class="envelope__name">Maria Giovanna</h1>
           <p class="envelope__from">de Ruan</p>
-          <p class="envelope__when">Programada para a virada · escrita em 25 de novembro de 2026</p>
-          <button type="button" class="envelope__open" id="open-envelope">
-            Abrir a carta
+          <button
+            type="button"
+            class="seal"
+            id="open-envelope"
+            aria-label="Abrir a carta"
+            aria-expanded="false"
+          >
+            <span class="seal__wax" aria-hidden="true">
+              <span class="seal__mark">♡</span>
+            </span>
           </button>
         </div>
       </section>
 
       <article class="letter" id="carta" hidden>
+        <div class="letter__sheet">
         <header class="letter__head">
           <p class="letter__salute">Olá, Giovanna.</p>
         </header>
@@ -252,10 +260,17 @@
         </div>
 
         <section class="old-letter" id="carta-antiga" aria-label="Carta antiga">
-          <div class="old-letter__seal" id="old-letter-seal">
-            <p class="old-letter__hint">A primeira carta</p>
-            <button type="button" class="old-letter__open" id="open-old-letter">
-              Desdobrar o papel
+          <div class="old-letter__closed" id="old-letter-seal">
+            <button
+              type="button"
+              class="seal seal--aged"
+              id="open-old-letter"
+              aria-label="Abrir a primeira carta"
+              aria-expanded="false"
+            >
+              <span class="seal__wax" aria-hidden="true">
+                <span class="seal__mark">♡</span>
+              </span>
             </button>
           </div>
           <div class="old-letter__sheet" id="old-letter-sheet" hidden>
@@ -363,6 +378,7 @@
           <p class="letter__name">Ruan</p>
           <p class="letter__hearts" aria-hidden="true">♡ ♡ ♡</p>
         </footer>
+        </div>
       </article>
     </main>
 
@@ -372,12 +388,6 @@
       loop
       preload="auto"
     ></audio>
-
-    <div class="ambient-bar" id="ambient-bar" hidden>
-      <button type="button" class="ambient-bar__btn" id="ambient-toggle" aria-pressed="false">
-        Som ambiente
-      </button>
-    </div>
 
     <script src="app.js"></script>
   </body>

@@ -1,5 +1,5 @@
 (() => {
-  const AMBIENT_VOLUME = 0.15;
+  const SOFT_VOLUME = 0.06;
 
   const envelope = document.getElementById("envelope");
   const openEnvelopeBtn = document.getElementById("open-envelope");
@@ -9,38 +9,28 @@
   const oldSheet = document.getElementById("old-letter-sheet");
   const oldSection = document.getElementById("carta-antiga");
   const ambient = document.getElementById("ambient");
-  const ambientBar = document.getElementById("ambient-bar");
-  const ambientToggle = document.getElementById("ambient-toggle");
   const video = document.getElementById("song-video");
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let ambientWanted = true;
-
-  function syncAmbientButton() {
-    const on = ambientWanted && !ambient.paused;
-    ambientToggle.setAttribute("aria-pressed", on ? "true" : "false");
-    ambientToggle.textContent = on ? "Som ambiente ligado" : "Som ambiente";
+  if (video) {
+    video.volume = SOFT_VOLUME;
   }
 
   async function startAmbient() {
-    if (!ambientWanted) return;
-    ambient.volume = AMBIENT_VOLUME;
+    ambient.volume = SOFT_VOLUME;
     try {
       await ambient.play();
     } catch {
-      // Autoplay blocked until another gesture; toggle still available.
+      // Browser may block until another gesture.
     }
-    syncAmbientButton();
   }
 
   function pauseAmbient() {
     ambient.pause();
-    syncAmbientButton();
   }
 
-  function resumeAmbientIfWanted() {
-    if (!ambientWanted) return;
+  function resumeAmbient() {
     if (video && !video.paused) return;
     startAmbient();
   }
@@ -53,7 +43,7 @@
       window.setTimeout(() => envelope.classList.add("is-gone"), 700);
     }
     letter.hidden = false;
-    ambientBar.hidden = false;
+    document.body.classList.add("is-letter-open");
     startAmbient();
     openEnvelopeBtn.setAttribute("aria-expanded", "true");
   }
@@ -68,35 +58,12 @@
   openEnvelopeBtn.addEventListener("click", openEnvelope);
   openOldBtn.addEventListener("click", openOldLetter);
 
-  ambientToggle.addEventListener("click", () => {
-    ambientWanted = !ambientWanted;
-    if (ambientWanted) {
-      if (video && !video.paused) {
-        // Keep preference on; resume when video stops.
-        syncAmbientButton();
-      } else {
-        startAmbient();
-      }
-    } else {
-      pauseAmbient();
-    }
-    syncAmbientButton();
-  });
-
   if (video) {
     video.addEventListener("play", () => {
+      video.volume = SOFT_VOLUME;
       pauseAmbient();
     });
-    video.addEventListener("pause", () => {
-      resumeAmbientIfWanted();
-    });
-    video.addEventListener("ended", () => {
-      resumeAmbientIfWanted();
-    });
+    video.addEventListener("pause", resumeAmbient);
+    video.addEventListener("ended", resumeAmbient);
   }
-
-  // Initial a11y state
-  openEnvelopeBtn.setAttribute("aria-expanded", "false");
-  openOldBtn.setAttribute("aria-expanded", "false");
-  syncAmbientButton();
 })();
