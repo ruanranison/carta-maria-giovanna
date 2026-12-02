@@ -603,6 +603,34 @@ body:not(.is-letter-open) .letter__salute {
   margin-bottom: 0;
 }
 
+.letter__quote {
+  margin: 0 0 1.2rem;
+  padding: 0 0 0 1rem;
+  max-width: var(--measure);
+  border: 0;
+  border-left: 2px solid var(--rose-soft);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.letter__quote p {
+  margin: 0 0 0.65rem;
+}
+
+.letter__quote p:last-child {
+  margin-bottom: 0;
+}
+
+.letter__quote-ref {
+  margin-bottom: 0.85rem;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--rose-deep);
+}
+
 .letter__sign {
   margin-top: 1.5rem;
   padding-top: 1rem;
