@@ -712,21 +712,6 @@ body:not(.is-letter-open) .letter__salute {
   color: var(--rose);
 }
 
-.letter__verse-climax {
-  margin-top: 0.15rem;
-  font-family: var(--font-script);
-  font-size: clamp(1.45rem, 4.8vw, 1.85rem);
-  font-style: normal;
-  line-height: 1.35;
-  color: var(--rose-deep);
-}
-
-.letter__verse-climax .letter__verse-n {
-  margin-right: 0.4rem;
-  font-size: 0.7rem;
-  vertical-align: 0.55em;
-}
-
 .letter__sign {
   margin-top: 1.5rem;
   padding-top: 1rem;
