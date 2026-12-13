@@ -4,7 +4,7 @@
 
 ## World
 
-Night-pearl letter: cool paper ground, deep ink, one dried-violet accent. The page is a sealed envelope that becomes a continuous letter; the first letter lives on aged kraft paper.
+Blush letter: cool pearl-rose ground, deep rose ink, alstroemeria line-drawings in the atmosphere. The page is a sealed envelope with a textured wax seal that becomes a continuous letter; the first letter lives on aged kraft paper.
 
 ## Palette
 
@@ -34,6 +34,8 @@ Night-pearl letter: cool paper ground, deep ink, one dried-violet accent. The pa
 ## Components
 
 - Envelope face (clip fold)
+- Irregular wax seal (noise + debossed monogram; not a UI button)
+- Alstroemeria botanical sprays in atmosphere
 - Continuous letter article
 - Aged paper sheet
 - Song lyrics + native video
