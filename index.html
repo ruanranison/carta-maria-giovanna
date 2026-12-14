@@ -25,16 +25,16 @@
       <svg class="visually-hidden" width="0" height="0" aria-hidden="true" focusable="false">
         <defs>
           <radialGradient id="wax-fill" cx="32%" cy="28%" r="78%">
-            <stop offset="0%" stop-color="#f0c4d2" />
-            <stop offset="28%" stop-color="#d98aa6" />
-            <stop offset="62%" stop-color="#c45f82" />
-            <stop offset="100%" stop-color="#8f3a5c" />
+            <stop offset="0%" stop-color="#fbe4eb" />
+            <stop offset="28%" stop-color="#efbdd0" />
+            <stop offset="62%" stop-color="#e090ad" />
+            <stop offset="100%" stop-color="#c46a8c" />
           </radialGradient>
           <radialGradient id="wax-fill-aged" cx="32%" cy="28%" r="78%">
-            <stop offset="0%" stop-color="#edd4b4" />
-            <stop offset="35%" stop-color="#d4ae82" />
-            <stop offset="70%" stop-color="#b88858" />
-            <stop offset="100%" stop-color="#7a5532" />
+            <stop offset="0%" stop-color="#f2e0c4" />
+            <stop offset="35%" stop-color="#e0bf95" />
+            <stop offset="70%" stop-color="#c79a68" />
+            <stop offset="100%" stop-color="#926840" />
           </radialGradient>
           <filter id="wax-texture" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
             <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="11" result="noise" />
@@ -48,228 +48,178 @@
           <filter id="wax-soft-aged" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
             <feDropShadow dx="0.5" dy="3" stdDeviation="2.6" flood-color="#3d2a18" flood-opacity="0.4" />
           </filter>
-          <!-- Alstroemeria: 6 petals, speckled upper faces, viewBox 0 0 40 48 -->
+          <!-- Alstroemeria: 6 even petals from one center, speckled inner faces -->
           <symbol id="alstro-bloom" viewBox="0 0 40 48">
-            <g fill="currentColor" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
-              <path fill-opacity="0.14" d="M20 44C17.5 32 22 18 28 12c1.2 8.5.2 16.5-3.5 24.5-1.6 1.2-3.4 1.8-4.5 1.5z" />
-              <path fill-opacity="0.14" d="M20 44C22.5 32 18 18 12 12c-1.2 8.5-.2 16.5 3.5 24.5 1.6 1.2 3.4 1.8 4.5 1.5z" />
-              <path fill-opacity="0.12" d="M20 44C12 40 6 30 8 20c7.5 1 12.5 7 15.5 15.5-.2 3.2-1.8 5.8-3.5 8.5z" />
-              <path fill-opacity="0.12" d="M20 44C28 40 34 30 32 20c-7.5 1-12.5 7-15.5 15.5.2 3.2 1.8 5.8 3.5 8.5z" />
-              <path fill-opacity="0.16" d="M20 44C16 30 18 16 20 8c2 8 4 16 0 28z" />
-              <path fill-opacity="0.1" d="M20 44C24 34 30 26 36 22c-4 7-8 13-14 18-1 .8-1.8 1.2-2 1.2z" />
-              <path fill-opacity="0.1" d="M20 44C16 34 10 26 4 22c4 7 8 13 14 18 1 .8 1.8 1.2 2 1.2z" />
+            <g
+              fill="currentColor"
+              fill-opacity="0.12"
+              stroke="currentColor"
+              stroke-width="0.95"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <!-- rear petals -->
+              <path d="M20 40C16.5 32 14.5 22 16 14c1.2 5.5 2.8 12.5 4 18.5.4 2.5-.2 5.2 0 7.5z" />
+              <path d="M20 40C23.5 32 25.5 22 24 14c-1.2 5.5-2.8 12.5-4 18.5-.4 2.5.2 5.2 0 7.5z" />
+              <!-- side petals -->
+              <path d="M20 40C13 35 8 28 7.5 20c4.5 2.2 8.5 7.5 11 13.5.8 2.2 1.2 4.5 1.5 6.5z" />
+              <path d="M20 40C27 35 32 28 32.5 20c-4.5 2.2-8.5 7.5-11 13.5-.8 2.2-1.2 4.5-1.5 6.5z" />
+              <!-- front petals (speckled) -->
+              <path fill-opacity="0.16" d="M20 40C17.2 30 17.8 18 20 10c2.2 8 2.8 20 0 30z" />
+              <path fill-opacity="0.14" d="M20 40C14.5 34 10.5 28 9 22c4.2 2.8 7.8 7.2 10.2 12.2.8 1.8 1 3.8.8 5.8z" />
+              <path fill-opacity="0.14" d="M20 40C25.5 34 29.5 28 31 22c-4.2 2.8-7.8 7.2-10.2 12.2-.8 1.8-1 3.8-.8 5.8z" />
             </g>
-            <g fill="currentColor" opacity="0.42">
-              <circle cx="17.2" cy="22" r="0.85" />
-              <circle cx="20" cy="16.5" r="0.75" />
-              <circle cx="22.8" cy="22" r="0.85" />
-              <circle cx="18.5" cy="27.5" r="0.65" />
-              <circle cx="21.5" cy="27.5" r="0.65" />
-              <circle cx="15.5" cy="18.5" r="0.55" />
-              <circle cx="24.5" cy="18.5" r="0.55" />
-              <circle cx="20" cy="12.5" r="0.5" />
+            <g fill="currentColor" opacity="0.38">
+              <circle cx="18.2" cy="18" r="0.7" />
+              <circle cx="20" cy="14.5" r="0.65" />
+              <circle cx="21.8" cy="18" r="0.7" />
+              <circle cx="17.2" cy="22.5" r="0.55" />
+              <circle cx="22.8" cy="22.5" r="0.55" />
+              <circle cx="19" cy="26.5" r="0.5" />
+              <circle cx="21" cy="26.5" r="0.5" />
+              <circle cx="20" cy="12" r="0.45" />
             </g>
+            <circle cx="20" cy="39.5" r="1.1" fill="currentColor" fill-opacity="0.22" />
           </symbol>
           <symbol id="alstro-leaf" viewBox="0 0 36 40">
             <path
               fill="currentColor"
               fill-opacity="0.1"
               stroke="currentColor"
-              stroke-width="1.05"
+              stroke-width="0.95"
               stroke-linecap="round"
               stroke-linejoin="round"
-              d="M6 34C12 22 22 12 32 6c-1.5 10-8 20-18 26-3.2 1.6-6.2 1.2-8 0z"
+              d="M8 34C12 24 20 14 30 8c-2 9-8 18-16 24-2.8 1.4-5.2 1.4-6 0z"
+            />
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="0.7"
+              stroke-linecap="round"
+              opacity="0.45"
+              d="M10 32C16 24 22 16 28 10"
             />
           </symbol>
           <symbol id="alstro-stem" viewBox="0 0 80 160">
             <path
               fill="none"
               stroke="currentColor"
-              stroke-width="1.35"
+              stroke-width="1.25"
               stroke-linecap="round"
-              d="M40 156C38 110 30 70 18 28"
+              d="M40 154C38 112 32 72 22 32"
             />
             <path
               fill="none"
               stroke="currentColor"
-              stroke-width="1.15"
+              stroke-width="1.05"
               stroke-linecap="round"
-              opacity="0.75"
-              d="M40 118C52 92 66 72 78 58"
+              opacity="0.7"
+              d="M40 116C50 94 62 76 72 60"
             />
             <path
               fill="none"
               stroke="currentColor"
-              stroke-width="1.15"
+              stroke-width="1.05"
               stroke-linecap="round"
-              opacity="0.75"
-              d="M36 100C24 84 12 72 2 66"
+              opacity="0.7"
+              d="M38 102C28 86 18 74 10 66"
             />
+          </symbol>
+          <!-- Complete sprays: stem + leaves mid-stem + blooms on tips -->
+          <symbol id="alstro-spray" viewBox="0 0 120 200">
+            <use href="#alstro-stem" x="20" y="36" width="80" height="160" />
+            <use href="#alstro-leaf" x="6" y="108" width="36" height="40" transform="rotate(-28 24 128)" />
+            <use href="#alstro-leaf" x="74" y="98" width="36" height="40" transform="rotate(26 92 118)" />
+            <use href="#alstro-bloom" x="18" y="20" width="48" height="58" transform="rotate(-6 42 49)" />
+            <use href="#alstro-bloom" x="70" y="52" width="42" height="50" transform="rotate(10 91 77)" />
+            <use href="#alstro-bloom" x="8" y="62" width="38" height="46" transform="rotate(-10 27 85)" />
+          </symbol>
+          <symbol id="alstro-spray-sm" viewBox="0 0 100 170">
+            <use href="#alstro-stem" x="10" y="18" width="72" height="144" />
+            <use href="#alstro-leaf" x="0" y="88" width="34" height="38" transform="rotate(-26 17 107)" />
+            <use href="#alstro-leaf" x="62" y="80" width="34" height="38" transform="rotate(24 79 99)" />
+            <use href="#alstro-bloom" x="8" y="4" width="42" height="50" transform="rotate(-6 29 29)" />
+            <use href="#alstro-bloom" x="52" y="36" width="38" height="46" transform="rotate(10 71 59)" />
           </symbol>
         </defs>
       </svg>
       <div class="flora">
         <svg class="flora__field" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <!-- Top-left spray -->
-          <g class="flora__cluster" transform="translate(20,20) rotate(-12)" opacity="0.92">
-            <use href="#alstro-stem" x="40" y="40" width="90" height="180" />
-            <use href="#alstro-leaf" x="18" y="110" width="42" height="46" transform="rotate(-40 39 133)" />
-            <use href="#alstro-leaf" x="78" y="90" width="40" height="44" transform="rotate(38 98 112)" />
-            <use href="#alstro-bloom" x="8" y="8" width="58" height="70" transform="rotate(-8 37 43)" />
-            <use href="#alstro-bloom" x="72" y="36" width="48" height="58" transform="rotate(16 96 65)" />
-            <use href="#alstro-bloom" x="42" y="62" width="42" height="50" transform="rotate(-22 63 87)" />
+          <!-- Every cluster is a full spray (stem + leaves + blooms) -->
+          <g class="flora__cluster" transform="translate(10,8) rotate(-10)" opacity="0.9">
+            <use href="#alstro-spray" width="150" height="250" />
           </g>
-          <!-- Top-right spray -->
-          <g class="flora__cluster" transform="translate(980,10) rotate(14)" opacity="0.9">
-            <use href="#alstro-stem" x="20" y="20" width="90" height="180" />
-            <use href="#alstro-leaf" x="0" y="90" width="40" height="44" transform="rotate(-36 20 112)" />
-            <use href="#alstro-leaf" x="70" y="78" width="40" height="44" transform="rotate(42 90 100)" />
-            <use href="#alstro-bloom" x="0" y="0" width="54" height="65" transform="rotate(-10 27 32)" />
-            <use href="#alstro-bloom" x="62" y="28" width="46" height="55" transform="rotate(18 85 55)" />
-            <use href="#alstro-bloom" x="28" y="52" width="40" height="48" transform="rotate(8 48 76)" />
+          <g class="flora__cluster" transform="translate(980,0) rotate(10)" opacity="0.9">
+            <use href="#alstro-spray" width="150" height="250" />
           </g>
-          <!-- Mid-left fill -->
-          <g class="flora__cluster" transform="translate(-10,260) rotate(-6)" opacity="0.88">
-            <use href="#alstro-stem" x="10" y="10" width="88" height="176" />
-            <use href="#alstro-leaf" x="0" y="70" width="40" height="44" transform="rotate(-28 20 92)" />
-            <use href="#alstro-leaf" x="58" y="86" width="38" height="42" transform="rotate(30 77 107)" />
-            <use href="#alstro-bloom" x="0" y="0" width="52" height="62" transform="rotate(-14 26 31)" />
-            <use href="#alstro-bloom" x="52" y="30" width="44" height="53" transform="rotate(20 74 56)" />
-            <use href="#alstro-bloom" x="20" y="52" width="40" height="48" />
+          <g class="flora__cluster" transform="translate(-20,250) rotate(-6)" opacity="0.88">
+            <use href="#alstro-spray" width="145" height="242" />
           </g>
-          <!-- Mid-right fill -->
-          <g class="flora__cluster" transform="translate(1030,270) rotate(8)" opacity="0.88">
-            <use href="#alstro-stem" x="0" y="0" width="88" height="176" />
-            <use href="#alstro-leaf" x="42" y="60" width="40" height="44" transform="rotate(32 62 82)" />
-            <use href="#alstro-leaf" x="-6" y="78" width="38" height="42" transform="rotate(-34 13 99)" />
-            <use href="#alstro-bloom" x="0" y="0" width="52" height="62" transform="rotate(12 26 31)" />
-            <use href="#alstro-bloom" x="50" y="28" width="44" height="53" transform="rotate(-16 72 54)" />
-            <use href="#alstro-bloom" x="18" y="50" width="40" height="48" />
+          <g class="flora__cluster" transform="translate(1010,255) rotate(6)" opacity="0.88">
+            <use href="#alstro-spray" width="145" height="242" />
           </g>
-          <!-- Bottom-left spray -->
-          <g class="flora__cluster" transform="translate(30,520) rotate(-18)" opacity="0.9">
-            <use href="#alstro-stem" x="30" y="0" width="95" height="190" />
-            <use href="#alstro-leaf" x="8" y="70" width="44" height="48" transform="rotate(-44 30 94)" />
-            <use href="#alstro-leaf" x="78" y="56" width="42" height="46" transform="rotate(36 99 79)" />
-            <use href="#alstro-bloom" x="0" y="0" width="56" height="67" transform="rotate(-6 28 33)" />
-            <use href="#alstro-bloom" x="70" y="24" width="48" height="58" transform="rotate(14 94 53)" />
-            <use href="#alstro-bloom" x="34" y="48" width="42" height="50" transform="rotate(-20 55 73)" />
+          <g class="flora__cluster" transform="translate(20,500) rotate(-12)" opacity="0.9">
+            <use href="#alstro-spray" width="150" height="250" />
           </g>
-          <!-- Bottom-right spray -->
-          <g class="flora__cluster" transform="translate(920,500) rotate(10)" opacity="0.9">
-            <use href="#alstro-stem" x="20" y="0" width="95" height="190" />
-            <use href="#alstro-leaf" x="0" y="64" width="44" height="48" transform="rotate(-38 22 88)" />
-            <use href="#alstro-leaf" x="72" y="52" width="42" height="46" transform="rotate(40 93 75)" />
-            <use href="#alstro-bloom" x="0" y="0" width="56" height="67" transform="rotate(8 28 33)" />
-            <use href="#alstro-bloom" x="68" y="22" width="48" height="58" transform="rotate(-12 92 51)" />
-            <use href="#alstro-bloom" x="30" y="46" width="42" height="50" transform="rotate(16 51 71)" />
+          <g class="flora__cluster" transform="translate(920,485) rotate(10)" opacity="0.9">
+            <use href="#alstro-spray" width="150" height="250" />
           </g>
-          <!-- Upper mid sprays (same visual weight) -->
-          <g class="flora__cluster" transform="translate(200,40) rotate(16)" opacity="0.82">
-            <use href="#alstro-stem" x="10" y="0" width="78" height="156" />
-            <use href="#alstro-leaf" x="0" y="58" width="38" height="42" transform="rotate(-30 19 79)" />
-            <use href="#alstro-bloom" x="0" y="0" width="46" height="55" transform="rotate(-8 23 27)" />
-            <use href="#alstro-bloom" x="44" y="22" width="40" height="48" transform="rotate(14 64 46)" />
-            <use href="#alstro-bloom" x="16" y="40" width="36" height="43" />
+          <g class="flora__cluster" transform="translate(190,30) rotate(10)" opacity="0.84">
+            <use href="#alstro-spray-sm" width="120" height="204" />
           </g>
-          <g class="flora__cluster" transform="translate(820,50) rotate(-14)" opacity="0.82">
-            <use href="#alstro-stem" x="10" y="0" width="78" height="156" />
-            <use href="#alstro-leaf" x="48" y="54" width="38" height="42" transform="rotate(34 67 75)" />
-            <use href="#alstro-bloom" x="0" y="0" width="46" height="55" transform="rotate(10 23 27)" />
-            <use href="#alstro-bloom" x="44" y="20" width="40" height="48" transform="rotate(-18 64 44)" />
-            <use href="#alstro-bloom" x="16" y="38" width="36" height="43" />
+          <g class="flora__cluster" transform="translate(820,35) rotate(-10)" opacity="0.84">
+            <use href="#alstro-spray-sm" width="120" height="204" />
           </g>
-          <!-- Lower mid sprays -->
-          <g class="flora__cluster" transform="translate(250,610) rotate(-8)" opacity="0.8">
-            <use href="#alstro-stem" x="10" y="0" width="78" height="156" />
-            <use href="#alstro-leaf" x="48" y="58" width="38" height="42" transform="rotate(28 67 79)" />
-            <use href="#alstro-bloom" x="0" y="0" width="46" height="55" />
-            <use href="#alstro-bloom" x="42" y="24" width="40" height="48" transform="rotate(12 62 48)" />
-            <use href="#alstro-bloom" x="14" y="42" width="36" height="43" />
+          <g class="flora__cluster" transform="translate(235,590) rotate(-8)" opacity="0.82">
+            <use href="#alstro-spray-sm" width="120" height="204" />
           </g>
-          <g class="flora__cluster" transform="translate(760,600) rotate(12)" opacity="0.8">
-            <use href="#alstro-stem" x="10" y="0" width="78" height="156" />
-            <use href="#alstro-leaf" x="0" y="56" width="38" height="42" transform="rotate(-32 19 77)" />
-            <use href="#alstro-bloom" x="0" y="0" width="46" height="55" />
-            <use href="#alstro-bloom" x="42" y="22" width="40" height="48" transform="rotate(-10 62 46)" />
-            <use href="#alstro-bloom" x="14" y="40" width="36" height="43" />
+          <g class="flora__cluster" transform="translate(760,580) rotate(10)" opacity="0.82">
+            <use href="#alstro-spray-sm" width="120" height="204" />
           </g>
-          <!-- Inner field — fills mobile viewport with meet scaling -->
-          <g class="flora__cluster flora__cluster--inner" transform="translate(280,70) rotate(-8)" opacity="0.88">
-            <use href="#alstro-stem" x="8" y="0" width="82" height="164" />
-            <use href="#alstro-leaf" x="0" y="62" width="40" height="44" transform="rotate(-34 20 84)" />
-            <use href="#alstro-leaf" x="54" y="78" width="38" height="42" transform="rotate(30 73 99)" />
-            <use href="#alstro-bloom" x="0" y="0" width="50" height="60" transform="rotate(-12 25 30)" />
-            <use href="#alstro-bloom" x="50" y="26" width="44" height="53" transform="rotate(14 72 52)" />
-            <use href="#alstro-bloom" x="18" y="48" width="40" height="48" />
+          <g class="flora__cluster flora__cluster--inner" transform="translate(270,55) rotate(-8)" opacity="0.86">
+            <use href="#alstro-spray" width="140" height="233" />
           </g>
-          <g class="flora__cluster flora__cluster--inner" transform="translate(780,80) rotate(9)" opacity="0.88">
-            <use href="#alstro-stem" x="0" y="0" width="82" height="164" />
-            <use href="#alstro-leaf" x="44" y="58" width="40" height="44" transform="rotate(32 64 80)" />
-            <use href="#alstro-leaf" x="-4" y="76" width="38" height="42" transform="rotate(-30 15 97)" />
-            <use href="#alstro-bloom" x="0" y="0" width="50" height="60" transform="rotate(10 25 30)" />
-            <use href="#alstro-bloom" x="48" y="24" width="44" height="53" transform="rotate(-14 70 50)" />
-            <use href="#alstro-bloom" x="16" y="46" width="40" height="48" />
+          <g class="flora__cluster flora__cluster--inner" transform="translate(770,60) rotate(8)" opacity="0.86">
+            <use href="#alstro-spray" width="140" height="233" />
           </g>
-          <g class="flora__cluster flora__cluster--inner" transform="translate(320,310) rotate(6)" opacity="0.86">
-            <use href="#alstro-stem" x="0" y="0" width="80" height="160" />
-            <use href="#alstro-bloom" x="0" y="0" width="48" height="58" transform="rotate(-16 24 29)" />
-            <use href="#alstro-bloom" x="46" y="28" width="42" height="50" transform="rotate(18 67 53)" />
-            <use href="#alstro-bloom" x="20" y="52" width="38" height="46" />
-            <use href="#alstro-leaf" x="6" y="72" width="36" height="40" transform="rotate(-26 24 92)" />
+          <g class="flora__cluster flora__cluster--inner" transform="translate(310,290) rotate(6)" opacity="0.84">
+            <use href="#alstro-spray-sm" width="125" height="212" />
           </g>
-          <g class="flora__cluster flora__cluster--inner" transform="translate(720,320) rotate(-7)" opacity="0.86">
-            <use href="#alstro-stem" x="4" y="0" width="80" height="160" />
-            <use href="#alstro-bloom" x="0" y="0" width="48" height="58" transform="rotate(14 24 29)" />
-            <use href="#alstro-bloom" x="44" y="26" width="42" height="50" transform="rotate(-16 65 51)" />
-            <use href="#alstro-bloom" x="18" y="50" width="38" height="46" />
-            <use href="#alstro-leaf" x="50" y="70" width="36" height="40" transform="rotate(28 68 90)" />
+          <g class="flora__cluster flora__cluster--inner" transform="translate(710,295) rotate(-6)" opacity="0.84">
+            <use href="#alstro-spray-sm" width="125" height="212" />
           </g>
-          <g class="flora__cluster flora__cluster--inner" transform="translate(500,160) rotate(-4)" opacity="0.84">
-            <use href="#alstro-bloom" x="0" y="0" width="52" height="62" transform="rotate(-10 26 31)" />
-            <use href="#alstro-bloom" x="48" y="32" width="44" height="53" transform="rotate(16 70 58)" />
-            <use href="#alstro-bloom" x="22" y="56" width="40" height="48" />
-            <use href="#alstro-leaf" x="8" y="88" width="38" height="42" transform="rotate(-22 27 109)" />
+          <g class="flora__cluster flora__cluster--inner" transform="translate(490,140) rotate(-4)" opacity="0.84">
+            <use href="#alstro-spray" width="135" height="225" />
           </g>
-          <g class="flora__cluster flora__cluster--inner" transform="translate(420,560) rotate(11)" opacity="0.85">
-            <use href="#alstro-stem" x="0" y="0" width="76" height="152" />
-            <use href="#alstro-bloom" x="0" y="0" width="48" height="58" />
-            <use href="#alstro-bloom" x="44" y="22" width="42" height="50" transform="rotate(-12 65 47)" />
-            <use href="#alstro-leaf" x="52" y="60" width="36" height="40" transform="rotate(26 70 80)" />
+          <g class="flora__cluster flora__cluster--inner" transform="translate(400,540) rotate(8)" opacity="0.84">
+            <use href="#alstro-spray-sm" width="120" height="204" />
           </g>
-          <g class="flora__cluster flora__cluster--inner" transform="translate(650,550) rotate(-10)" opacity="0.85">
-            <use href="#alstro-stem" x="6" y="0" width="76" height="152" />
-            <use href="#alstro-bloom" x="0" y="0" width="48" height="58" transform="rotate(8 24 29)" />
-            <use href="#alstro-bloom" x="42" y="24" width="42" height="50" transform="rotate(14 63 49)" />
-            <use href="#alstro-leaf" x="-2" y="58" width="36" height="40" transform="rotate(-28 16 78)" />
+          <g class="flora__cluster flora__cluster--inner" transform="translate(640,530) rotate(-8)" opacity="0.84">
+            <use href="#alstro-spray-sm" width="120" height="204" />
           </g>
-          <!-- Bloom scatter along inner columns -->
-          <g class="flora__cluster flora__cluster--scatter" transform="translate(140,380) rotate(-14)" opacity="0.78">
-            <use href="#alstro-bloom" x="0" y="0" width="44" height="53" />
-            <use href="#alstro-bloom" x="36" y="48" width="36" height="43" transform="rotate(22 54 69)" />
+          <g class="flora__cluster flora__cluster--scatter" transform="translate(120,360) rotate(-10)" opacity="0.8">
+            <use href="#alstro-spray-sm" width="115" height="196" />
           </g>
-          <g class="flora__cluster flora__cluster--scatter" transform="translate(980,400) rotate(12)" opacity="0.78">
-            <use href="#alstro-bloom" x="0" y="0" width="44" height="53" />
-            <use href="#alstro-bloom" x="34" y="44" width="36" height="43" transform="rotate(-18 52 65)" />
+          <g class="flora__cluster flora__cluster--scatter" transform="translate(970,370) rotate(10)" opacity="0.8">
+            <use href="#alstro-spray-sm" width="115" height="196" />
           </g>
-          <g class="flora__cluster flora__cluster--scatter" transform="translate(360,200) rotate(18)" opacity="0.8">
-            <use href="#alstro-bloom" x="0" y="0" width="40" height="48" />
+          <g class="flora__cluster flora__cluster--scatter" transform="translate(340,185) rotate(10)" opacity="0.8">
+            <use href="#alstro-spray-sm" width="110" height="187" />
           </g>
-          <g class="flora__cluster flora__cluster--scatter" transform="translate(760,210) rotate(-16)" opacity="0.8">
-            <use href="#alstro-bloom" x="0" y="0" width="40" height="48" />
+          <g class="flora__cluster flora__cluster--scatter" transform="translate(750,190) rotate(-10)" opacity="0.8">
+            <use href="#alstro-spray-sm" width="110" height="187" />
           </g>
-          <g class="flora__cluster flora__cluster--scatter" transform="translate(520,680) rotate(-6)" opacity="0.82">
-            <use href="#alstro-bloom" x="0" y="0" width="46" height="55" />
-            <use href="#alstro-bloom" x="40" y="38" width="38" height="46" transform="rotate(10 59 61)" />
+          <g class="flora__cluster flora__cluster--scatter" transform="translate(500,655) rotate(-6)" opacity="0.8">
+            <use href="#alstro-spray-sm" width="115" height="196" />
           </g>
-          <g class="flora__cluster flora__cluster--scatter" transform="translate(580,30) rotate(8)" opacity="0.76">
-            <use href="#alstro-bloom" x="0" y="0" width="38" height="46" />
+          <g class="flora__cluster flora__cluster--scatter" transform="translate(560,10) rotate(8)" opacity="0.78">
+            <use href="#alstro-spray-sm" width="110" height="187" />
           </g>
-          <g class="flora__cluster flora__cluster--scatter" transform="translate(240,480) rotate(-20)" opacity="0.77">
-            <use href="#alstro-bloom" x="0" y="0" width="42" height="50" />
+          <g class="flora__cluster flora__cluster--scatter" transform="translate(220,455) rotate(-10)" opacity="0.78">
+            <use href="#alstro-spray-sm" width="115" height="196" />
           </g>
-          <g class="flora__cluster flora__cluster--scatter" transform="translate(880,470) rotate(15)" opacity="0.77">
-            <use href="#alstro-bloom" x="0" y="0" width="42" height="50" />
+          <g class="flora__cluster flora__cluster--scatter" transform="translate(860,445) rotate(10)" opacity="0.78">
+            <use href="#alstro-spray-sm" width="115" height="196" />
           </g>
         </svg>
       </div>
@@ -599,10 +549,10 @@
                     <image
                       class="seal__impression"
                       href="assets/img/seal-heart-mark.webp"
-                      x="20"
-                      y="20"
-                      width="24"
-                      height="24"
+                      x="17"
+                      y="17"
+                      width="30"
+                      height="30"
                       preserveAspectRatio="xMidYMid meet"
                     />
                   </svg>
@@ -765,10 +715,10 @@
                   <image
                     class="seal__impression"
                     href="assets/img/seal-heart-mark.webp"
-                    x="20"
-                    y="20"
-                    width="24"
-                    height="24"
+                    x="17"
+                    y="17"
+                    width="30"
+                    height="30"
                     preserveAspectRatio="xMidYMid meet"
                   />
                 </svg>

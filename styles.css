@@ -426,7 +426,7 @@ body.is-letter-open .env__glow {
 }
 
 .seal .seal__blob {
-  fill: #7a2f4c;
+  fill: #b86882;
 }
 
 .seal .seal__blob-face {
@@ -437,6 +437,7 @@ body.is-letter-open .env__glow {
   pointer-events: none;
   mix-blend-mode: multiply;
   opacity: 1;
+  filter: brightness(0.62) contrast(1.18);
 }
 
 .seal:active .seal__wax {
@@ -451,7 +452,7 @@ body.is-letter-open .env__glow {
 }
 
 .seal--aged .seal__blob {
-  fill: #7a5532;
+  fill: #926840;
 }
 
 .seal--aged .seal__blob-face {
@@ -459,7 +460,7 @@ body.is-letter-open .env__glow {
 }
 
 .seal--aged .seal__impression {
-  filter: sepia(0.14) contrast(0.96) brightness(1.02);
+  filter: sepia(0.14) brightness(0.6) contrast(1.16);
 }
 
 /* Mini / aged nested envelope — clear sealed mail for the first letter */
